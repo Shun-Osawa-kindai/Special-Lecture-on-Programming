@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>第10回 補足ラボ｜操作の履歴をデータとして残す</title><style>:root{--bg:#f7f5f1;--paper:#fffdfa;--ink:#253640;--muted:#667477;--rose:#995467;--line:#ddd6ca;--pale:#eee9e1;--sage:#e9eee8}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.9}main{max-width:1060px;margin:auto;padding:58px 34px 90px}header{border-bottom:1px solid var(--line);padding-bottom:30px}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--rose)}h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:500;line-height:1.5}h1{font-size:clamp(29px,4vw,44px);margin:13px 0 20px}h2{font-size:29px;margin:0 0 22px}h3{font-size:20px;font-weight:600;line-height:1.65;margin:30px 0 13px}h4{font-size:16px;color:var(--rose);margin:20px 0 8px}.lead{font-size:19px;max-width:47em}.small,.note{font-size:14px;color:var(--muted)}p{margin:12px 0}a{color:var(--rose);text-underline-offset:4px}strong{font-weight:650}nav{display:flex;gap:10px 23px;flex-wrap:wrap;padding:23px 0;border-bottom:1px solid var(--line);font-size:14px}section{padding-top:52px;margin-top:8px}section+section{border-top:1px solid var(--line);margin-top:45px}.section-label{color:var(--rose);letter-spacing:.1em;font-size:12px;margin-bottom:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{padding:21px 23px;background:var(--paper);border:1px solid var(--line);border-radius:8px}.card h3{margin-top:0}.route-card{border-top:3px solid var(--rose)}.tag{font-size:12px;letter-spacing:.08em;color:var(--rose)}.callout{border-left:3px solid var(--rose);padding:12px 22px;margin:24px 0;background:var(--paper)}.checkpoint{border:1px solid #b89aa2;background:#f3e9ec;padding:24px 28px;margin:35px 0;border-radius:8px}.checkpoint h3{margin-top:5px}.checkpoint p:last-child{margin-bottom:0}blockquote{margin:22px 0;padding:20px 26px;background:var(--paper);border-left:3px solid var(--rose);font-size:19px;line-height:1.9}ul,ol{padding-left:1.5em}li{padding-left:3px;margin:9px 0}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}button,.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rose);background:transparent;color:var(--rose);border-radius:5px;padding:10px 16px;font:inherit;font-size:14px;line-height:1.6;cursor:pointer;text-decoration:none;min-height:42px}button.primary,.button.primary{background:var(--rose);color:white}button:hover,.button:hover{filter:brightness(.94);background:#eee2e6}button.primary:hover{background:var(--rose)}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b7974f;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.code-shell{margin:20px 0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--pale)}.code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 14px;font-size:12px;color:var(--muted)}.code-head button{padding:4px 12px;font-size:12px;min-height:31px;background:var(--paper)}pre{margin:0;padding:17px 21px;overflow-x:auto;tab-size:4;font:14px/1.8 ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}pre code{font:inherit;white-space:pre}code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.91em}p code,li code,td code{overflow-wrap:anywhere}.table-wrap{overflow-x:auto;margin:22px 0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.75}th,td{padding:13px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500;background:#efede8}td:first-child{font-weight:550}.requirements-table{min-width:640px}.result-table{min-width:610px}.status-table td:first-child{width:26%}details{border:1px solid var(--line);padding:14px 20px;margin:20px 0;background:rgba(255,253,250,.5);border-radius:6px}summary{cursor:pointer;color:var(--rose);font-weight:550}details[open]>summary{margin-bottom:18px}details .code-shell:last-child{margin-bottom:0}.id-picker{padding:23px;background:var(--sage);border-radius:7px;margin:25px 0}.id-picker label{display:block;font-weight:600;margin-bottom:9px}.id-picker input{max-width:220px;width:100%;font:inherit;padding:9px 14px;background:var(--paper);border:1px solid #9ca99e;border-radius:4px;color:var(--ink)}#id-state{margin:9px 0 0;font-size:14px}figure{margin:28px 0}.diagram-frame{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--paper);padding:5px}canvas{display:block;width:100%;height:auto}figcaption{color:var(--muted);font-size:13px;padding:9px 3px}.evidence{padding:17px 22px;border:1px solid var(--line);background:var(--paper)}.evidence p{margin:6px 0}.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0}.flow span{background:var(--paper);border:1px solid var(--line);padding:9px 14px;border-radius:4px;font-size:14px}.flow i{font-style:normal;color:var(--rose)}.end{padding-top:25px;border-top:1px solid var(--line);margin-top:46px;color:var(--muted);font-size:14px}#ui-message{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 20px;background:var(--ink);color:white;border-radius:6px;font-size:14px;max-width:calc(100vw - 30px);box-shadow:0 4px 20px #0002;z-index:5}#ui-message:empty{display:none}.noscript{border:1px solid var(--rose);padding:15px;margin:20px 0}.screen-only{display:block}@media(max-width:650px){main{padding:30px 18px 60px}.lead{font-size:17px}h2{font-size:25px}h3{font-size:18px}.two{grid-template-columns:1fr}.card{padding:19px}section{padding-top:37px}section+section{margin-top:33px}nav{gap:10px 17px}.checkpoint{padding:20px}blockquote{font-size:17px;padding:17px 20px}pre{font-size:12px;padding:15px}th,td{padding:10px}details{padding:13px 16px}}@media print{@page{size:A4;margin:17mm 14mm}html{scroll-behavior:auto}body{background:#fff;font-size:10.5pt;line-height:1.65}main{max-width:none;padding:0}header{padding-bottom:14px}h1{font-size:26pt}h2{font-size:20pt;break-after:avoid}h3,h4{break-after:avoid}nav,.actions,.code-head button,.screen-only,#ui-message,.id-picker input{display:none!important}.lead{font-size:12pt}.small,.note,figcaption{font-size:9pt}.two{display:block}.card{margin-bottom:12px;break-inside:avoid}.checkpoint,.callout,blockquote,figure,.id-picker,.evidence{break-inside:avoid;box-shadow:none}.table-wrap{overflow:visible}table,.requirements-table,.result-table{min-width:0;font-size:9pt}th,td{padding:7px}tr{break-inside:avoid}thead{display:table-header-group}section{padding-top:22px;margin-top:0}section+section{margin-top:26px}.code-shell,details{overflow:visible;break-inside:auto}pre{overflow:visible;white-space:pre-wrap;font-size:9pt;line-height:1.55}pre code{white-space:pre-wrap;overflow-wrap:anywhere}.code-head{break-after:avoid}details{padding:13px}.flow{gap:6px}.flow span{font-size:9pt;padding:6px 9px}a{color:inherit}#teacher-notes{break-before:page}.end{font-size:9pt}canvas{max-width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+@media print{p,li,pre{orphans:3;widows:3}}
+
+@media print{details[data-no-print]{display:none!important}}
+</style></head><body><main><header>
+  <p class="eyebrow">LECTURE 10 · OPTIONAL LAB</p>
+  <h1>操作の履歴を、データとして残す</h1>
+  <p class="lead">ToDoを操作し、SQLで保存結果を確かめます。利用者の「あとから確かめたい」という要求を、表の設計とアプリの処理へつなげる演習です。</p>
+  <p class="note">対象：配布済みの <code>flask_sqlite_rsa_starter</code>。図はCanvasで描いた模式図です。このページ自体は、アプリやDBへ接続しません。</p>
+  <div class="two">
+    <div class="card route-card"><span class="tag">終了地点 A</span><h3>要求から、履歴の表を作る</h3><p>観察・要求・設計・SQLでの作成まで。<br>目安30〜40分。</p><p class="small">自動記録の仕組みを説明できれば、この段階で一区切りにできます。</p></div>
+    <div class="card route-card"><span class="tag">終了地点 B</span><h3>アプリから、履歴を記録する</h3><p>関数の修正・再起動・画面操作・SQLでの確認まで。<br>Aに続けて15〜25分。</p><p class="small">修正コードは用意しています。入力と保存の対応を読み取ります。</p></div>
+  </div>
+</header>
+<nav aria-label="演習の目次"><a href="#prepare">準備</a><a href="#observe">現在値を観察</a><a href="#requirements">要求から設計</a><a href="#create">SQLで作成・A</a><a href="#connect">アプリを修正</a><a href="#verify">操作と確認・B</a><a href="#next">次の要求へ</a></nav>
+<noscript><p class="noscript">JavaScriptが無効です。本文とコードは読めますが、コピー・保存ボタンと模式図は動きません。SQL中の <code>__TODO_ID__</code> を自分のToDoのIDへ置き換えてください。補助コンソールの全文は準備欄にあります。</p></noscript>
+
+<section id="prepare">
+  <p class="section-label">PREPARE</p><h2>準備するものと、入力する場所</h2>
+  <p>配布アプリを起動し、自分のアカウントでログインできる状態から始めます。<strong>完了済みのToDoも表示する検索画面</strong>を使います。</p>
+  <div class="callout"><strong>「未完了だけ表示する」改修を済ませた場合</strong><p><code>search_todos()</code> のSQLへ追加した <code>AND completed = 0</code> だけを、この演習中は外して再起動してください。1回目の切替後も同じ項目を操作するためです。ユーザー・検索語の条件は保ちます。</p></div>
+  <div class="table-wrap"><table class="status-table"><thead><tr><th>場所</th><th>役割</th></tr></thead><tbody><tr><td>ブラウザ</td><td>ToDoの登録・検索・完了切替を行う。</td></tr><tr><td>ターミナル A</td><td>Flaskアプリを動かし続ける。</td></tr><tr><td>ターミナル B</td><td>同じアプリのDBを、SQLで読む・表を作る。</td></tr><tr><td>エディタ</td><td>後半で <code>app.py</code> の関数を1つ修正する。</td></tr></tbody></table></div>
+  <h3>SQLを入力する補助コンソール</h3>
+  <p>次のファイルを保存し、<code>app.py</code> と同じフォルダに置きます。Pythonの標準ライブラリだけで動き、<strong>存在するDBだけを開く</strong>コンソールです。</p>
+  <div class="actions"><button type="button" class="primary" data-download="history_console.py">history_console.py を保存</button></div>
+  <p class="note">Cloud Shellでアプリを動かしている場合は、ファイルもCloud Shell内へ置きます。PCにダウンロードしただけでは、Cloud Shellのファイルにはなりません。</p>
+  <details data-no-print><summary>保存ボタンを使わず、新規ファイルにコピーする</summary><p>エディタで <code>history_console.py</code> を作り、以下をすべて貼り付けます。</p><div class="code-shell"><div class="code-head"><span>Python · 新規ファイルの全文</span><button type="button" data-copy="code-console-1">コピー</button></div><pre><code id="code-console-1">#!/usr/bin/env python3
+&quot;&quot;&quot;History lab: a small SQLite console using only Python&#x27;s standard library.
+
+Usage: python3 history_console.py instance/todo.sqlite3
+This is a teaching console, not a replacement for the complete sqlite3 CLI.
+SQL is executed one statement at a time. Transactions use explicit SQL.
+&quot;&quot;&quot;
+
+import argparse
+import shlex
+import sqlite3
+import sys
+import unicodedata
+from pathlib import Path
+
+
+def only_trivia(text):
+    &quot;&quot;&quot;True for whitespace and complete SQL comments, but not an open comment.&quot;&quot;&quot;
+    pos = 0
+    while pos &lt; len(text):
+        if text[pos].isspace():
+            pos += 1
+        elif text.startswith(&quot;--&quot;, pos):
+            end = text.find(&quot;\n&quot;, pos + 2)
+            pos = len(text) if end == -1 else end + 1
+        elif text.startswith(&quot;/*&quot;, pos):
+            end = text.find(&quot;*/&quot;, pos + 2)
+            if end == -1:
+                return False
+            pos = end + 2
+        else:
+            return False
+    return True
+
+
+def split_complete(text):
+    &quot;&quot;&quot;Split only where SQLite recognizes a complete semicolon-ended statement.&quot;&quot;&quot;
+    start = 0
+    statements = []
+    for pos, char in enumerate(text):
+        if char == &quot;;&quot; and sqlite3.complete_statement(text[start:pos + 1]):
+            statements.append(text[start:pos + 1])
+            start = pos + 1
+    remainder = text[start:]
+    if only_trivia(remainder):
+        remainder = &quot;&quot;
+    return statements, remainder
+
+
+def display_width(text):
+    return sum(0 if unicodedata.combining(c) else
+               2 if unicodedata.east_asian_width(c) in &quot;WF&quot; else 1
+               for c in text)
+
+
+class Console:
+    def __init__(self, connection):
+        self.connection = connection
+        self.headers = True
+        self.mode = &quot;column&quot;
+        self.buffer = &quot;&quot;
+
+    def show(self, cursor):
+        if cursor.description is None:
+            return
+        names = [column[0] for column in cursor.description]
+        rows = [[&quot;NULL&quot; if value is None else str(value) for value in row]
+                for row in cursor.fetchall()]
+        if self.mode == &quot;list&quot;:
+            if self.headers:
+                print(&quot;|&quot;.join(names))
+            for row in rows:
+                print(&quot;|&quot;.join(row))
+            return
+        widths = [display_width(name) if self.headers else 0 for name in names]
+        for row in rows:
+            widths = [max(width, display_width(value))
+                      for width, value in zip(widths, row)]
+
+        def line(values):
+            return &quot;  &quot;.join(value + &quot; &quot; * (width - display_width(value))
+                             for value, width in zip(values, widths)).rstrip()
+
+        if self.headers:
+            print(line(names))
+            print(line([&quot;-&quot; * width for width in widths]))
+        for row in rows:
+            print(line(row))
+        if not rows:
+            print(&quot;(0 rows)&quot;)
+
+    def execute(self, statement):
+        try:
+            # Do not use executescript(): it can commit a pending transaction.
+            self.show(self.connection.execute(statement))
+        except sqlite3.Error as error:
+            print(&quot;Error: &quot; + str(error))
+
+    def dot_command(self, line):
+        try:
+            parts = shlex.split(line)
+        except ValueError as error:
+            print(&quot;Error: &quot; + str(error))
+            return True
+        command, arguments = parts[0], parts[1:]
+        if command == &quot;.quit&quot; and not arguments:
+            return False
+        if command == &quot;.help&quot; and not arguments:
+            print(&quot;.databases       開いている DB を表示&quot;)
+            print(&quot;.tables          テーブル名を表示&quot;)
+            print(&quot;.schema [table]  表の定義を表示&quot;)
+            print(&quot;.headers on|off  列名の表示&quot;)
+            print(&quot;.mode column|list  結果の表示形式&quot;)
+            print(&quot;.quit            終了（未確定の変更は取消）&quot;)
+        elif command == &quot;.databases&quot; and not arguments:
+            self.show(self.connection.execute(&quot;PRAGMA database_list;&quot;))
+        elif command == &quot;.tables&quot; and not arguments:
+            self.show(self.connection.execute(
+                &quot;SELECT name FROM sqlite_master &quot;
+                &quot;WHERE type IN (&#x27;table&#x27;, &#x27;view&#x27;) &quot;
+                &quot;AND name NOT LIKE &#x27;sqlite_%&#x27; ORDER BY name;&quot;))
+        elif command == &quot;.schema&quot; and len(arguments) &lt;= 1:
+            query = &quot;SELECT sql FROM sqlite_master WHERE sql IS NOT NULL&quot;
+            parameters = ()
+            if arguments:
+                query += &quot; AND (name = ? OR tbl_name = ?)&quot;
+                parameters = (arguments[0], arguments[0])
+            query += &quot; ORDER BY name;&quot;
+            rows = self.connection.execute(query, parameters).fetchall()
+            for (definition,) in rows:
+                print(definition.rstrip(&quot;;&quot;) + &quot;;&quot;)
+            if not rows:
+                print(&quot;(定義なし)&quot;)
+        elif command == &quot;.headers&quot; and arguments in ([&quot;on&quot;], [&quot;off&quot;]):
+            self.headers = arguments[0] == &quot;on&quot;
+        elif command == &quot;.mode&quot; and arguments in ([&quot;column&quot;], [&quot;list&quot;]):
+            self.mode = arguments[0]
+        else:
+            print(&quot;Error: この命令は未対応です。.help を参照してください。&quot;)
+        return True
+
+    def feed(self, line):
+        if not self.buffer and line.lstrip().startswith(&quot;.&quot;):
+            try:
+                return self.dot_command(line.strip())
+            except sqlite3.Error as error:
+                print(&quot;Error: &quot; + str(error))
+                return True
+        self.buffer += line + &quot;\n&quot;
+        statements, self.buffer = split_complete(self.buffer)
+        for statement in statements:
+            self.execute(statement)
+        return True
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=&quot;授業用簡易コンソール（SQLite CLI とは表示が異なります）&quot;)
+    parser.add_argument(&quot;database&quot;, help=&quot;開く DB ファイルのパス&quot;)
+    args = parser.parse_args()
+    path = Path(args.database).expanduser().resolve()
+    filename = str(path)
+    if not path.is_file():
+        print(&quot;DBがありません。配布アプリを一度起動し、app.pyのあるフォルダとDBのパスを確認してください。&quot;, file=sys.stderr)
+        return 1
+    options = {&quot;isolation_level&quot;: None}
+    if hasattr(sqlite3, &quot;LEGACY_TRANSACTION_CONTROL&quot;):
+        options[&quot;autocommit&quot;] = sqlite3.LEGACY_TRANSACTION_CONTROL
+    try:
+        connection = sqlite3.connect(path.as_uri() + &quot;?mode=rw&quot;, uri=True, **options)
+        connection.execute(&quot;PRAGMA foreign_keys=ON&quot;)
+    except sqlite3.Error as error:
+        print(&quot;DB を開けません: &quot; + str(error), file=sys.stderr)
+        return 1
+    console = Console(connection)
+    interactive = sys.stdin.isatty()
+    if interactive:
+        print(&quot;授業用簡易コンソール（SQLite CLI とは表示が異なります）&quot;)
+        print(&quot;DB: &quot; + str(Path(filename).resolve()))
+        print(&quot;SQL の末尾は ; です。.help で操作一覧、.quit で終了します。&quot;)
+    try:
+        while True:
+            try:
+                line = input(&quot;...&gt; &quot; if console.buffer else &quot;sqlite&gt; &quot;) if interactive else sys.stdin.readline()
+            except EOFError:
+                break
+            except KeyboardInterrupt:
+                console.buffer = &quot;&quot;
+                print(&quot;\n入力中の SQL を破棄しました。開始済みのトランザクションは継続中です。&quot;)
+                continue
+            if not interactive and line == &quot;&quot;:
+                break
+            if not console.feed(line.rstrip(&quot;\n&quot;)):
+                break
+        if console.buffer.strip():
+            print(&quot;入力途中の SQL は実行しませんでした。末尾の ; を確認してください。&quot;)
+    finally:
+        if connection.in_transaction:
+            connection.execute(&quot;ROLLBACK;&quot;)
+            print(&quot;未確定の変更を ROLLBACK して終了しました。&quot;)
+        connection.close()
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())</code></pre></div></details>
+  <p>ターミナル Bを開き、<code>app.py</code> のあるフォルダで実行します。</p>
+  <div class="code-shell"><div class="code-head"><span>通常のターミナル B · app.pyのあるフォルダ</span><button type="button" data-copy="code-launch_console-1">コピー</button></div><pre><code id="code-launch_console-1">python3 history_console.py instance/todo.sqlite3</code></pre></div>
+  <p class="small">Windowsで <code>python3</code> が使えない場合は <code>py -3</code> に読み替えます。以降のSQLは、<code>sqlite&gt;</code> と表示されたコンソール内に入力します。</p>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール</span><button type="button" data-copy="code-inspect_db-1">コピー</button></div><pre><code id="code-inspect_db-1">.databases
+.tables
+PRAGMA foreign_keys;
+.schema todos</code></pre></div>
+  <p><code>.databases</code> の保存先が、アプリの <code>instance/todo.sqlite3</code> であることを確かめます。初期のアプリの表は <code>users</code>・<code>login_sessions</code>・<code>todos</code> です。<code>PRAGMA foreign_keys;</code> の結果は <code>1</code> になります。</p>
+  <p class="note">このコンソールは、開発者としてDBを直接操作します。Web画面の「本人のToDoだけ」という検索条件は、ここでは自動適用されません。</p>
+  <p class="note">SQLの末尾は <code>;</code>。<code>.tables</code> などのドット命令にセミコロンは不要です。終了は <code>.quit</code>。このコンソールでは、BEGINでまとめていないSQLは一文ごとに確定します。今回は既存のbook練習用DBや読み取り専用の観察コードは使いません。</p>
+  <details><summary>アプリの起動・再起動を確認する</summary><p>コマンドを入力する場所は <code>app.py</code> のあるフォルダです。ターミナル Aで実行します。</p><h4>Cloud Shell</h4><div class="code-shell"><div class="code-head"><span>通常のターミナル A · Cloud Shell</span><button type="button" data-copy="code-launch_cloud-1">コピー</button></div><pre><code id="code-launch_cloud-1">bash start.sh</code></pre></div><p>8080番のWeb Previewを開きます。</p><h4>ローカルHTTP・macOS／Linux（仮想環境は準備済み）</h4><div class="code-shell"><div class="code-head"><span>通常のターミナル A · macOS / Linux</span><button type="button" data-copy="code-launch_local-1">コピー</button></div><pre><code id="code-launch_local-1">COOKIE_SECURE=0 .venv/bin/python app.py</code></pre></div><h4>ローカルHTTP・Windows PowerShell（仮想環境は準備済み）</h4><div class="code-shell"><div class="code-head"><span>PowerShell · Windows</span><button type="button" data-copy="code-launch_windows-1">コピー</button></div><pre><code id="code-launch_windows-1">$env:COOKIE_SECURE=&quot;0&quot;
+.\.venv\Scripts\python.exe app.py</code></pre></div><p>コードを変更したら、ターミナル AでControl+C、同じコマンドで再起動します。元のアプリは自動再読込を使いません。<code>instance</code> のDBと鍵はそのまま使います。</p><p class="small">仮想環境がまだない場合は、配布アプリの起動案内で初回準備を済ませます。ローカルHTTPで <code>bash start.sh</code> を使うと、HTTPS用Cookie設定になるので、上のローカル用コマンドを使います。</p></details>
+</section>
+
+<section id="observe">
+  <p class="section-label">OBSERVE</p><h2>現在値から、途中の操作は分かるだろうか</h2>
+  <ol><li>ブラウザの「やることの登録」で、観察用のToDoを1件作ります。タイトルは <strong>履歴ラボ</strong> など、自分で区別できる名前にします。</li><li>検索画面へ移り、今作ったToDoが未完了であることを確かめます。</li><li>SQLで、ログイン中のユーザーのIDと、そのToDoのIDを確認します。</li></ol>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール · 自分の行とIDを確認</span><button type="button" data-copy="code-identify-1">コピー</button></div><pre><code id="code-identify-1">SELECT id, username FROM users ORDER BY id;
+
+SELECT id, user_id, title, completed, created_at
+FROM todos
+ORDER BY id DESC;</code></pre></div>
+  <p>アプリのユーザー名に対応する <code>users.id</code> と、観察用ToDoの <code>user_id</code> が一致する行を選びます。<strong>ToDoのIDは、ユーザーのIDとは別の番号です。</strong></p>
+  <div class="id-picker"><label for="todo-id">観察するToDoのID</label><input id="todo-id" type="number" min="1" step="1" inputmode="numeric" placeholder="例：12" aria-describedby="id-state"><p id="id-state" role="status">IDを入力すると、以降のSQL例に反映されます。</p><p class="small">この入力はページ内のSQL例を書き換えるだけです。DBの接続先や保存値は変更しません。</p></div>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール · 画面を操作するたびに実行</span><button type="button" data-copy="code-current-1">コピー</button></div><pre><code id="code-current-1" data-needs-id="true">SELECT id, user_id, title, completed, created_at
+FROM todos
+WHERE id = __TODO_ID__;</code></pre></div>
+  <p><code>completed</code> は <code>0</code> が未完了、<code>1</code> が完了です。最初の値と <code>created_at</code> を控えます。</p>
+  <div class="two"><div class="card"><span class="tag">画面で1回目</span><h3>完了に切り替える</h3><p>同じSQLをもう一度実行します。<br><code>completed</code> は <code>0 → 1</code>。</p></div><div class="card"><span class="tag">画面で2回目</span><h3>未完了に戻す</h3><p>もう一度SQLで読みます。<br><code>completed</code> は <code>1 → 0</code>。</p></div></div>
+  <p class="note">ボタンを押すたびに画面の応答を待ちます。検索語が消えたら、同じToDoを検索し直します。</p>
+  <div class="evidence"><p><strong>観察して説明すること</strong></p><p>現在値が0の一行だけを見て、「一度も切り替えていない」と「二度切り替えた」を区別できるでしょうか。</p></div>
+  <details><summary>確認の観点</summary><p>どちらも最後の <code>completed</code> は0です。<code>created_at</code> はToDoを作った時刻で、完了切替では更新されません。このアプリが保存している表の値だけから、切り替えた回数や時刻は復元できません。</p><p><code>login_sessions</code> はログイン状態を照合するための表です。ToDoの変更履歴を記録する表ではありません。</p></details>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール · 表が存在するか</span><button type="button" data-copy="code-find_history-1">コピー</button></div><pre><code id="code-find_history-1">SELECT name FROM sqlite_master
+WHERE type = &#x27;table&#x27; AND name = &#x27;todo_history&#x27;;</code></pre></div>
+  <p>元の配布版では0行です。まだ <code>todo_history</code> という表はありません。すでに後半まで実施した人は、表を消さず、記録件数の増減で再確認してください。</p>
+</section>
+
+<section id="requirements">
+  <p class="section-label">REQUIREMENTS → DATA MODEL</p><h2>「あとから知りたいこと」から、表を設計する</h2>
+  <p>ここからは、次の依頼を受けたと仮定します。</p>
+  <blockquote>自分のToDoについて、完了・未完了をいつ、どう切り替えたか、あとから確かめたい。操作したアカウントも分かるようにしたい。</blockquote>
+  <h3>最初に、何を一回の出来事とするか決める</h3>
+  <p><strong>履歴の一行 ＝ アプリが受け付けた、一回の完了状態の変更。</strong><br>今回の対象は完了・未完了の切替です。ToDoの作成、タイトル編集、ログインの履歴は、この表には記録しません。</p>
+  <div class="evidence"><p><strong>SQLを書く前に考える</strong></p><p>「いつ」だけ残せば十分でしょうか。「どのToDo」「変更前と変更後」「操作したアカウント」は、どの質問に答えるために必要でしょうか。</p></div>
+  <h3>要求を、保存する項目へ対応づける</h3>
+  <div class="table-wrap" tabindex="0" aria-label="要求と列の対応表。狭い画面では横へスクロールできます"><table class="requirements-table"><thead><tr><th>答えたい問い</th><th>列</th><th>設計の理由</th></tr></thead><tbody>
+    <tr><td>どの変更記録か</td><td><code>id</code></td><td>同じToDoの複数の変更を、一件ずつ識別する。</td></tr>
+    <tr><td>どのToDoを変えたか</td><td><code>todo_id</code></td><td>タイトルが重複しても、対象をIDで特定する。</td></tr>
+    <tr><td>どのアカウントが操作したか</td><td><code>actor_user_id</code></td><td>アプリが確認した、ログイン中のユーザーを記録する。</td></tr>
+    <tr><td>何から変えたか</td><td><code>old_completed</code></td><td>変更直前の0／1を残す。</td></tr>
+    <tr><td>何に変えたか</td><td><code>new_completed</code></td><td>変更後の0／1を残す。変更前とは異なる値にする。</td></tr>
+    <tr><td>いつ記録したか</td><td><code>changed_at</code></td><td>履歴を追加したDBの時刻を残す。ToDoの作成時刻とは別。</td></tr>
+  </tbody></table></div>
+  <p>保存先は <code>todo_history</code> とします。<code>todos</code> は現在の状態、<code>todo_history</code> は起きた変更を持ちます。<strong>同じToDoに、複数の履歴行が対応します。</strong></p>
+  <figure><div class="diagram-frame"><canvas data-history-scene="history-er" role="img" aria-label="usersの1行にtodosとtodo_historyの0件以上が対応し、todosの1行にtodo_historyの0件以上が対応する。所有者と操作したアカウントは異なる役割。">usersとtodosとtodo_historyの関係。todo_idはtodos.id、actor_user_idはusers.idを参照します。</canvas></div><figcaption>今回必要な表だけを示す模式図。既存のlogin_sessionsは省略しています。</figcaption></figure>
+  <details><summary>「所有者」と「操作したアカウント」は何が違う？</summary><p><code>todos.user_id</code> はそのToDoの所有者、<code>todo_history.actor_user_id</code> はその変更を行ったアカウントです。今のアプリでは本人だけが操作するため同じIDになりますが、表している役割は異なります。</p><p>外部キーが確かめるのは、参照したIDが存在することです。「本人だけ操作できる」という条件は、アプリの認証とSQLの所有者条件で守ります。</p></details>
+  <details><summary>要求が増えると、設計も変わる</summary><p>「変更当時のタイトルも見たい」なら、その時点のタイトルを残す設計が必要です。今の6列には当時のタイトルを保存しません。今のタイトルを後から参照しても、それが変更当時と同じとは限りません。</p><p>「ToDoを削除しても履歴を残したい」「管理者が全員分を見る必要がある」も、別途確かめる要求です。この演習では削除機能・管理者ロールを追加しません。</p></details>
+</section>
+
+<section id="create">
+  <p class="section-label">CREATE TABLE</p><h2>設計した表を、SQLで作る</h2>
+  <p>コンソールの <code>.databases</code> で、同じアプリのDBを開いていることを確認します。以下は、先ほどの設計をSQLにした一例です。</p>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール · 履歴の表を作成</span><button type="button" data-copy="code-schema-1">コピー</button></div><pre><code id="code-schema-1">CREATE TABLE IF NOT EXISTS todo_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    todo_id INTEGER NOT NULL REFERENCES todos(id),
+    actor_user_id INTEGER NOT NULL REFERENCES users(id),
+    old_completed INTEGER NOT NULL CHECK (old_completed IN (0, 1)),
+    new_completed INTEGER NOT NULL CHECK (new_completed IN (0, 1)),
+    changed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (old_completed &lt;&gt; new_completed)
+);</code></pre></div>
+  <div class="table-wrap"><table><thead><tr><th>SQLの部分</th><th>設計との対応</th></tr></thead><tbody><tr><td><code>PRIMARY KEY</code></td><td>一件の履歴を識別する。</td></tr><tr><td><code>REFERENCES</code></td><td>既存のToDo・ユーザーのIDを参照する。</td></tr><tr><td><code>NOT NULL</code></td><td>必要な項目のNULLを許さない。</td></tr><tr><td><code>CHECK</code></td><td>状態を0／1に限定し、変更前後が同じ記録を拒否する。</td></tr><tr><td><code>DEFAULT CURRENT_TIMESTAMP</code></td><td>INSERT時に時刻を省略すると、DBがUTCの時刻を入れる。</td></tr></tbody></table></div>
+  <p class="note"><code>IF NOT EXISTS</code> は同名の表があれば作成を省略します。既存の表の列や制約を更新する命令ではありません。既存の場合は <code>.schema todo_history</code> で定義を照合します。</p>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール · 作成した定義を確認</span><button type="button" data-copy="code-check_schema-1">コピー</button></div><pre><code id="code-check_schema-1">.schema todo_history
+PRAGMA foreign_key_list(todo_history);</code></pre></div>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール · 対象ToDoの履歴件数</span><button type="button" data-copy="code-count-1">コピー</button></div><pre><code id="code-count-1" data-needs-id="true">SELECT COUNT(*) AS history_rows
+FROM todo_history
+WHERE todo_id = __TODO_ID__;</code></pre></div>
+  <p>初めて作った表の履歴件数は0です。<strong>表を作ることと、行を追加することは別の操作</strong>です。</p>
+  <h3>表を作っただけで、履歴は増える？</h3>
+  <p>結果を予想します。時間があれば、元のアプリの画面で同じToDoをもう一度「完了 → 未完了」と操作し、件数を読み直してください。</p>
+  <details><summary>確認する結果</summary><p>アプリのコードはまだ <code>todos</code> のUPDATEしか実行していません。新しい表にINSERTする処理がないため、履歴件数は増えません。<code>DEFAULT CURRENT_TIMESTAMP</code> も、INSERTが行われたときにだけ使われます。</p></details>
+  <aside class="checkpoint" id="finish-a"><span class="tag">終了地点 A · 設計とDB準備の完成</span><h3>ここで終えてもよいこと</h3><ul><li>利用者の要求と、6つの列が対応していると説明できる。</li><li>一行が「一回の状態変更」を表すと説明できる。</li><li>実際のDBに表があり、まだ自動で記録されない理由が分かる。</li></ul><p>自動記録の機能は、次の段階でつなぎます。<strong>アプリが現在値を更新するときに、履歴のINSERTも実行する</strong>必要があります。</p><p class="small">コンソールは <code>.quit</code> で終了できます。作成した表はDBに残り、次回そのまま使えます。</p></aside>
+</section>
+
+<section id="connect">
+  <p class="section-label">OPTIONAL · CONNECT THE APPLICATION</p><h2>一回の操作を、二つの表への書き込みにつなぐ</h2>
+  <p>後半では、用意したコードを使って <code>app.py</code> の <code>toggle_todo()</code> を置き換えます。表の作成を終えた、同じDBを使います。</p>
+  <div class="flow" aria-label="画面の切替要求を受けて、アプリが現在値の更新と履歴の追加を行い、まとめて確定して検索画面へ戻る"><span>画面の切替ボタン</span><i>→</i><span>アプリが対象と現在値を確認</span><i>→</i><span>UPDATE ＋ INSERTを確定</span><i>→</i><span>検索画面へ戻る</span></div>
+  <div class="callout"><strong>二つの書き込みを、一つの結果として扱う</strong><p>現在値だけ変わって履歴が残らない、という途中の状態を避けます。両方が成功したら確定し、途中で例外が起きたら両方を取り消します。このまとまりをトランザクションと呼びます。</p></div>
+  <ol><li><code>app.py</code> を複製し、<code>app_before_history.py</code> などの名前で変更前を残します。</li><li>元の <code>@app.post("/todos/&lt;int:todo_id&gt;/toggle")</code> から、<code>toggle_todo()</code> の最後のreturnまでを探します。</li><li><strong>その範囲全体</strong>を以下で置き換えます。新しい関数を追加するのではなく、既存の関数を修正します。</li><li>保存し、ターミナル Aでアプリを停止・再起動します。<code>if __name__ == "__main__":</code> 以下はそのまま使います。</li></ol>
+  <details><summary>置き換える関数の全文を開く</summary><p>デコレータ2行を含む、関数単位のコードです。<code>app.py</code> 全体を置き換えるものではありません。Pythonの字下げを保って貼り付けます。</p><div class="code-shell"><div class="code-head"><span>app.py · toggle_todoをデコレータごと置換</span><button type="button" data-copy="code-patch-1">コピー</button></div><pre><code id="code-patch-1">@app.post(&quot;/todos/&lt;int:todo_id&gt;/toggle&quot;)
+@login_required
+def toggle_todo(todo_id):
+    &quot;&quot;&quot;完了状態を切り替え、その変更を履歴に追加する。&quot;&quot;&quot;
+    check_csrf()
+    db = database()
+
+    # 現在値の更新と履歴の追加を、一つのトランザクションにする。
+    # 正常終了なら確定し、途中で例外が起きたら両方を取り消す。
+    with db:
+        db.execute(&quot;BEGIN IMMEDIATE&quot;)
+        row = db.execute(
+            &quot;SELECT completed FROM todos WHERE id = ? AND user_id = ?&quot;,
+            (todo_id, g.user[&quot;id&quot;]),
+        ).fetchone()
+
+        if row is not None:
+            before = row[&quot;completed&quot;]
+            after = 0 if before == 1 else 1
+
+            db.execute(
+                &quot;UPDATE todos SET completed = ? WHERE id = ? AND user_id = ?&quot;,
+                (after, todo_id, g.user[&quot;id&quot;]),
+            )
+            db.execute(
+                &quot;&quot;&quot;INSERT INTO todo_history
+                   (todo_id, actor_user_id, old_completed, new_completed)
+                   VALUES (?, ?, ?, ?)&quot;&quot;&quot;,
+                (todo_id, g.user[&quot;id&quot;], before, after),
+            )
+
+    return redirect(url_for(&quot;search_todos&quot;))</code></pre></div></details>
+  <div class="table-wrap"><table><thead><tr><th>読む箇所</th><th>何をしているか</th></tr></thead><tbody><tr><td>所有者条件のあるSELECT</td><td>ログインした本人のToDoについて、変更直前の値を読む。</td></tr><tr><td><code>before</code> と <code>after</code></td><td>変更前と変更後を変数に持つ。</td></tr><tr><td><code>UPDATE todos</code></td><td>現在の完了状態を書き換える。</td></tr><tr><td><code>INSERT INTO todo_history</code></td><td>対象・操作したアカウント・変更前後を、新しい履歴行として追加する。</td></tr><tr><td><code>with db:</code> のまとまり</td><td>正常終了時に確定する。途中の例外では取消する。</td></tr></tbody></table></div>
+  <p>操作したアカウントは <code>g.user["id"]</code> から取得します。時刻はINSERTに渡さず、表の既定値を使います。元のログイン確認・CSRF確認・所有者条件を保っています。</p>
+  <details><summary>BEGIN IMMEDIATEと、DBの作成処理について</summary><p><code>BEGIN IMMEDIATE</code> は、変更前の値を読む前に書き込み用のトランザクションを開始します。ほかの書き込みと順番が混ざることを避けるためです。<code>with db:</code> 自体がトランザクションを開始するわけではありません。</p><p>今回の元アプリでは、ここまでのDB処理はSELECTです。提示した関数はこの構造に合わせています。すでに別のトランザクションを開始する改造をしている場合は、そのまとまりを確認します。</p><p>この演習では新しい表をSQLで作ったため、<code>initialize_database()</code> は変更しません。現在のDBを再起動しても表は残ります。新しいDBで同じアプリを動かすなら、そのDBにも作成SQLが必要です。配布時の再現方法は、後の設計課題にできます。</p></details>
+</section>
+
+<section id="verify">
+  <p class="section-label">VERIFY</p><h2>画面で操作し、SQLで履歴を確かめる</h2>
+  <p>同じ観察用ToDoが未完了（<code>0</code>）であることを確認します。SQLコンソールを閉じていた場合は、準備欄と同じコマンドで開き直します。</p>
+  <ol><li>操作前の現在値と、履歴件数 <strong>N</strong> をSQLで控えます。初回は0件です。</li><li>画面で完了へ切り替え、SQLで読むと、現在値は1、履歴は <strong>N＋1</strong> 件です。</li><li>画面で未完了へ戻し、SQLで読むと、現在値は0、履歴は <strong>N＋2</strong> 件です。</li></ol>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール · 対象ToDoの履歴件数</span><button type="button" data-copy="code-count-2">コピー</button></div><pre><code id="code-count-2" data-needs-id="true">SELECT COUNT(*) AS history_rows
+FROM todo_history
+WHERE todo_id = __TODO_ID__;</code></pre></div>
+  <div class="code-shell"><div class="code-head"><span>SQLコンソール · 現在値と履歴を読み比べる</span><button type="button" data-copy="code-verify-1">コピー</button></div><pre><code id="code-verify-1" data-needs-id="true">SELECT id, completed FROM todos
+WHERE id = __TODO_ID__;
+
+SELECT id, todo_id, actor_user_id,
+       old_completed, new_completed, changed_at
+FROM todo_history
+WHERE todo_id = __TODO_ID__
+ORDER BY id;</code></pre></div>
+  <h3>どの結果なら、要求を満たしたと言える？</h3>
+  <div class="table-wrap"><table class="result-table"><thead><tr><th>見るところ</th><th>期待する結果</th></tr></thead><tbody><tr><td><code>todos</code> の対象行</td><td>同じToDoの一行が残り、<code>completed</code> は0へ戻る。</td></tr><tr><td>今回追加された履歴2行</td><td>順に <code>0 → 1</code> と <code>1 → 0</code>。以前の行は上書きしない。</td></tr><tr><td><code>todo_id</code></td><td>画面で操作したToDoのID。</td></tr><tr><td><code>actor_user_id</code></td><td>ログイン中のアカウントのID。</td></tr><tr><td><code>changed_at</code></td><td>履歴を追加した時刻が入っている。</td></tr></tbody></table></div>
+  <figure><div class="diagram-frame"><canvas data-history-scene="current-vs-history" role="img" aria-label="記録処理がない時は0から1、0へ戻しても現在値だけ。記録を開始して改めて2回操作すると、現在値は0で履歴に0から1、1から0の2行が残る。">現在値の上書きと、変更を一行ずつ追加する履歴の違い。</canvas></div><figcaption>IDと値は説明用の例。記録開始より前の操作が、後から復元されるわけではありません。</figcaption></figure>
+  <h3>タイムスタンプの読み方</h3>
+  <p><code>CURRENT_TIMESTAMP</code> はUTCで、秒単位の文字列を保存します。<strong>短時間に2回操作すると、同じ時刻になることがあります。</strong>この演習では <code>ORDER BY id</code> で記録の順に読みます。IDは時刻ではなく、記録を識別する番号です。</p>
+  <details><summary>UTCと日本時間を並べて確認する</summary><div class="code-shell"><div class="code-head"><span>SQLコンソール · 表示するときだけ日本時間へ変換</span><button type="button" data-copy="code-time-1">コピー</button></div><pre><code id="code-time-1" data-needs-id="true">SELECT id, changed_at AS recorded_utc,
+       datetime(changed_at, &#x27;+9 hours&#x27;) AS recorded_jst,
+       old_completed, new_completed
+FROM todo_history
+WHERE todo_id = __TODO_ID__
+ORDER BY id;</code></pre></div><p>このSELECTは、保存したUTCを日本時間（UTC＋9時間）へ変換して表示します。保存値は書き換えません。ここでの時刻はDBが記録した時刻で、利用者がボタンを押した瞬間の厳密な時刻ではありません。</p></details>
+  <div class="callout"><strong>履歴が残る範囲</strong><p>今回記録されるのは、修正後の <code>toggle_todo()</code> を通った状態変更です。過去の操作は復元されず、コンソールから直接UPDATEした変更も自動記録されません。表を持つことと、すべての変更経路で履歴を書くことは別の設計です。</p></div>
+  <aside class="checkpoint" id="finish-b"><span class="tag">終了地点 B · 自動記録と確認の完成</span><h3>説明できれば、この演習は完了</h3><ul><li>画面の一回の操作が、どの関数と二つのSQLにつながるか。</li><li>現在値は元に戻っても、履歴が二行増える理由。</li><li>履歴を読むSQLと、タイムスタンプの意味。</li></ul><p>履歴の確認はSQLで行います。<strong>今回は履歴一覧のWeb画面を作りません。</strong>保存・記録の仕組みは、この段階で動いています。</p></aside>
+</section>
+
+<section id="next">
+  <p class="section-label">NEXT REQUIREMENTS</p><h2>次は、誰がどのように履歴を見るのか</h2>
+  <p>第11〜13回では、保存した情報を誰が何のために使うかを考えます（未定）。第14・15回では、その要求に合わせて表示機能を作る候補にできます（未定）。</p>
+  <div class="two"><div class="card"><span class="tag">候補 1</span><h3>本人が、自分の履歴を見る</h3><p>ToDoごとに時系列で見る。最近の変更だけ見る。どの情報があれば振り返りに役立つかを確かめます。</p><p class="small">ログインした本人が所有するToDoの履歴だけを返す条件が必要です。</p></div><div class="card"><span class="tag">候補 2</span><h3>管理者が、必要な履歴を見る</h3><p>誰を管理者とするか。どの人の、どの期間の記録を見せるか。利用目的と閲覧範囲を決めます。</p><p class="small">配布アプリには管理者ロールがありません。管理画面に加え、権限の設計と判定も必要です。</p></div></div>
+  <h3>白紙で再現する</h3>
+  <p>「利用者の要求 → 必要な保存項目 → 画面操作 → アプリの処理 → 二つの表」の対応を、一枚に描いて説明してください。SQLやPythonの全文を暗記する必要はありません。</p>
+  <details><summary>自己確認の3問</summary><ol><li>履歴の表を作った直後、元のアプリを操作しても0件のままなのはなぜか。</li><li><code>created_at</code> と <code>changed_at</code> は、それぞれ何の時刻か。</li><li>現在値のUPDATEだけが成功し、履歴のINSERTが失敗すると、どの要求を満たせなくなるか。</li></ol><details><summary>確認の観点を開く</summary><p>1：元の関数は履歴へのINSERTを実行しない。2：ToDoの作成時刻と、履歴行の記録時刻。3：実際に変化した事実を後から追えなくなる。このため、例では二つの書き込みをまとめて確定・取消する。</p></details></details>
+</section>
+
+<section id="help">
+  <p class="section-label">REFERENCE</p><h2>困ったときに戻る場所</h2>
+  <div class="table-wrap"><table><thead><tr><th>状況</th><th>確認すること</th></tr></thead><tbody>
+    <tr><td>DBが開けない</td><td><code>app.py</code> のあるフォルダで実行しているか。アプリを一度起動したか。コンソールは存在しないDBを作りません。</td></tr>
+    <tr><td>SQLの結果が0行</td><td>ToDoのIDとユーザーのIDを混同していないか。<code>.databases</code> の接続先が同じか。ページのID入力欄を確認します。</td></tr>
+    <tr><td>完了にすると、項目が消える</td><td>未完了だけ表示する <code>AND completed = 0</code> が残っていないか。今回の観察では、この条件だけを外します。</td></tr>
+    <tr><td><code>no such table: todo_history</code></td><td>そのアプリが使うDBでCREATEを実行したか。<code>.schema todo_history</code> を確認します。</td></tr>
+    <tr><td>表はあるのに履歴が増えない</td><td><code>toggle_todo()</code> を置き換えて保存したか。アプリを再起動したか。SQLから直接UPDATEしていないか。</td></tr>
+    <tr><td><code>database is locked</code></td><td>別のSQLコンソールでBEGINを開始したままにしていないか。意図した変更かを確認し、COMMITまたはROLLBACKで区切ります。</td></tr>
+    <tr><td>コードを貼るとエラーになる</td><td>デコレータごと既存関数を置き換えたか。同名の関数を追加していないか。Pythonの字下げ、引用符、貼り付け漏れを確認します。</td></tr>
+    <tr><td>2行の時刻が同じ</td><td>秒単位なので正常な場合があります。<code>ORDER BY id</code> で二行を区別して確認します。</td></tr>
+  </tbody></table></div>
+  <details id="teacher-notes"><summary>授業での使い方・範囲の補足</summary><p>本編10-Cの履歴説明から本ラボへ進み、Aを到達点にできます。時間があればBまで進め、10-Dの「未完了だけ表示する」改修の代わりに、履歴記録を改修題材にします。すべてを追加する前提にはしません。</p><p>Aまで30〜40分、後半15〜25分は、アプリが起動できている場合の目安です。環境準備の時間は別に確保します。要求と列の対応を学生に説明してもらう時間を優先し、後半のコード入力は提供例を使えます。</p><p>再実施するときは履歴を削除せず、操作前のN件から何件増えたかを確認します。表を作っただけでは記録されない観察には、履歴未実装の元の関数を使います。</p><p>この履歴は授業用の変更記録です。DBを直接編集できる人に対する改ざん防止や、操作の完全な監査を実現するものではありません。全更新経路の記録、削除時の保存方針、閲覧権限は必要になった時点で要求に戻って検討します。</p></details>
+  <details><summary>詳しく調べるための公式資料</summary><ul><li><a href="https://www.sqlite.org/lang_createtable.html" target="_blank" rel="noopener noreferrer">SQLite：CREATE TABLE・制約・CURRENT_TIMESTAMP</a></li><li><a href="https://www.sqlite.org/lang_transaction.html" target="_blank" rel="noopener noreferrer">SQLite：トランザクションとBEGIN IMMEDIATE</a></li><li><a href="https://www.sqlite.org/foreignkeys.html" target="_blank" rel="noopener noreferrer">SQLite：外部キーと接続ごとの有効化</a></li><li><a href="https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager" target="_blank" rel="noopener noreferrer">Python：sqlite3接続のwithによる確定・取消</a></li></ul><p class="small">本文・コード・模式図・コンソールの保存は、HTML単体で使えます。公式資料を開く場合はネットワークが必要です。</p></details>
+  <div class="actions"><button type="button" id="print-page">印刷・PDF保存</button><a class="button" href="#prepare">準備に戻る</a></div>
+  <p class="end">第10回 補足ラボ · 現在の状態と変更履歴<br>利用者が後から知りたいことを、保存するデータと処理の両方へつなげる。</p>
+</section>
+<div id="ui-message" role="status" aria-live="polite"></div>
+</main><script id="embedded-assets" type="application/json">{"history_console.py": "#!/usr/bin/env python3\n\"\"\"History lab: a small SQLite console using only Python's standard library.\n\nUsage: python3 history_console.py instance/todo.sqlite3\nThis is a teaching console, not a replacement for the complete sqlite3 CLI.\nSQL is executed one statement at a time. Transactions use explicit SQL.\n\"\"\"\n\nimport argparse\nimport shlex\nimport sqlite3\nimport sys\nimport unicodedata\nfrom pathlib import Path\n\n\ndef only_trivia(text):\n    \"\"\"True for whitespace and complete SQL comments, but not an open comment.\"\"\"\n    pos = 0\n    while pos \u003c len(text):\n        if text[pos].isspace():\n            pos += 1\n        elif text.startswith(\"--\", pos):\n            end = text.find(\"\\n\", pos + 2)\n            pos = len(text) if end == -1 else end + 1\n        elif text.startswith(\"/*\", pos):\n            end = text.find(\"*/\", pos + 2)\n            if end == -1:\n                return False\n            pos = end + 2\n        else:\n            return False\n    return True\n\n\ndef split_complete(text):\n    \"\"\"Split only where SQLite recognizes a complete semicolon-ended statement.\"\"\"\n    start = 0\n    statements = []\n    for pos, char in enumerate(text):\n        if char == \";\" and sqlite3.complete_statement(text[start:pos + 1]):\n            statements.append(text[start:pos + 1])\n            start = pos + 1\n    remainder = text[start:]\n    if only_trivia(remainder):\n        remainder = \"\"\n    return statements, remainder\n\n\ndef display_width(text):\n    return sum(0 if unicodedata.combining(c) else\n               2 if unicodedata.east_asian_width(c) in \"WF\" else 1\n               for c in text)\n\n\nclass Console:\n    def __init__(self, connection):\n        self.connection = connection\n        self.headers = True\n        self.mode = \"column\"\n        self.buffer = \"\"\n\n    def show(self, cursor):\n        if cursor.description is None:\n            return\n        names = [column[0] for column in cursor.description]\n        rows = [[\"NULL\" if value is None else str(value) for value in row]\n                for row in cursor.fetchall()]\n        if self.mode == \"list\":\n            if self.headers:\n                print(\"|\".join(names))\n            for row in rows:\n                print(\"|\".join(row))\n            return\n        widths = [display_width(name) if self.headers else 0 for name in names]\n        for row in rows:\n            widths = [max(width, display_width(value))\n                      for width, value in zip(widths, row)]\n\n        def line(values):\n            return \"  \".join(value + \" \" * (width - display_width(value))\n                             for value, width in zip(values, widths)).rstrip()\n\n        if self.headers:\n            print(line(names))\n            print(line([\"-\" * width for width in widths]))\n        for row in rows:\n            print(line(row))\n        if not rows:\n            print(\"(0 rows)\")\n\n    def execute(self, statement):\n        try:\n            # Do not use executescript(): it can commit a pending transaction.\n            self.show(self.connection.execute(statement))\n        except sqlite3.Error as error:\n            print(\"Error: \" + str(error))\n\n    def dot_command(self, line):\n        try:\n            parts = shlex.split(line)\n        except ValueError as error:\n            print(\"Error: \" + str(error))\n            return True\n        command, arguments = parts[0], parts[1:]\n        if command == \".quit\" and not arguments:\n            return False\n        if command == \".help\" and not arguments:\n            print(\".databases       開いている DB を表示\")\n            print(\".tables          テーブル名を表示\")\n            print(\".schema [table]  表の定義を表示\")\n            print(\".headers on|off  列名の表示\")\n            print(\".mode column|list  結果の表示形式\")\n            print(\".quit            終了（未確定の変更は取消）\")\n        elif command == \".databases\" and not arguments:\n            self.show(self.connection.execute(\"PRAGMA database_list;\"))\n        elif command == \".tables\" and not arguments:\n            self.show(self.connection.execute(\n                \"SELECT name FROM sqlite_master \"\n                \"WHERE type IN ('table', 'view') \"\n                \"AND name NOT LIKE 'sqlite_%' ORDER BY name;\"))\n        elif command == \".schema\" and len(arguments) \u003c= 1:\n            query = \"SELECT sql FROM sqlite_master WHERE sql IS NOT NULL\"\n            parameters = ()\n            if arguments:\n                query += \" AND (name = ? OR tbl_name = ?)\"\n                parameters = (arguments[0], arguments[0])\n            query += \" ORDER BY name;\"\n            rows = self.connection.execute(query, parameters).fetchall()\n            for (definition,) in rows:\n                print(definition.rstrip(\";\") + \";\")\n            if not rows:\n                print(\"(定義なし)\")\n        elif command == \".headers\" and arguments in ([\"on\"], [\"off\"]):\n            self.headers = arguments[0] == \"on\"\n        elif command == \".mode\" and arguments in ([\"column\"], [\"list\"]):\n            self.mode = arguments[0]\n        else:\n            print(\"Error: この命令は未対応です。.help を参照してください。\")\n        return True\n\n    def feed(self, line):\n        if not self.buffer and line.lstrip().startswith(\".\"):\n            try:\n                return self.dot_command(line.strip())\n            except sqlite3.Error as error:\n                print(\"Error: \" + str(error))\n                return True\n        self.buffer += line + \"\\n\"\n        statements, self.buffer = split_complete(self.buffer)\n        for statement in statements:\n            self.execute(statement)\n        return True\n\n\ndef main():\n    parser = argparse.ArgumentParser(\n        description=\"授業用簡易コンソール（SQLite CLI とは表示が異なります）\")\n    parser.add_argument(\"database\", help=\"開く DB ファイルのパス\")\n    args = parser.parse_args()\n    path = Path(args.database).expanduser().resolve()\n    filename = str(path)\n    if not path.is_file():\n        print(\"DBがありません。配布アプリを一度起動し、app.pyのあるフォルダとDBのパスを確認してください。\", file=sys.stderr)\n        return 1\n    options = {\"isolation_level\": None}\n    if hasattr(sqlite3, \"LEGACY_TRANSACTION_CONTROL\"):\n        options[\"autocommit\"] = sqlite3.LEGACY_TRANSACTION_CONTROL\n    try:\n        connection = sqlite3.connect(path.as_uri() + \"?mode=rw\", uri=True, **options)\n        connection.execute(\"PRAGMA foreign_keys=ON\")\n    except sqlite3.Error as error:\n        print(\"DB を開けません: \" + str(error), file=sys.stderr)\n        return 1\n    console = Console(connection)\n    interactive = sys.stdin.isatty()\n    if interactive:\n        print(\"授業用簡易コンソール（SQLite CLI とは表示が異なります）\")\n        print(\"DB: \" + str(Path(filename).resolve()))\n        print(\"SQL の末尾は ; です。.help で操作一覧、.quit で終了します。\")\n    try:\n        while True:\n            try:\n                line = input(\"...> \" if console.buffer else \"sqlite> \") if interactive else sys.stdin.readline()\n            except EOFError:\n                break\n            except KeyboardInterrupt:\n                console.buffer = \"\"\n                print(\"\\n入力中の SQL を破棄しました。開始済みのトランザクションは継続中です。\")\n                continue\n            if not interactive and line == \"\":\n                break\n            if not console.feed(line.rstrip(\"\\n\")):\n                break\n        if console.buffer.strip():\n            print(\"入力途中の SQL は実行しませんでした。末尾の ; を確認してください。\")\n    finally:\n        if connection.in_transaction:\n            connection.execute(\"ROLLBACK;\")\n            print(\"未確定の変更を ROLLBACK して終了しました。\")\n        connection.close()\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"}</script><script>/* History lab diagrams. Illustrative values only; no application or DB access. */
+(() => {
+  'use strict';
+  const C = {bg:'#f7f5f1',ink:'#253640',muted:'#717777',rose:'#995467',line:'#ddd6ca',paper:'#fffdfa',pink:'#f1e4e8',gray:'#eee9e1'};
+  const FONT = '"Hiragino Sans","Yu Gothic",system-ui,sans-serif';
+  const MONO = 'ui-monospace,"SFMono-Regular",Consolas,monospace';
+  const descriptions = {
+    'current-vs-history': '模式図。記録処理のない実装では、未完了から完了、再び未完了へ切り替えると、todosには最後の0だけが残る。記録処理を追加した後に同じ操作をすると、現在値0の一行と、0から1、1から0の履歴二行が残る。追加前の操作は復元されない。',
+    'history-er': '履歴追加後のER図。usersの一人にtodosが0件以上対応し、todosの一件にtodo_historyが0件以上対応する。todo_historyのactor_user_idは操作したusersのidを参照する。login_sessionsはこの図では省略。'
+  };
+
+  function painter(canvas, width, height) {
+    const ratio = Math.max(2, Math.min(3, window.devicePixelRatio || 1));
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    canvas.style.height = `${height}px`;
+    const g = canvas.getContext('2d');
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    g.fillStyle=C.bg; g.fillRect(0,0,width,height);
+    const bounds=[];
+    function text(s,x,y,size=18,color=C.ink,align='left',mono=false,weight=400) {
+      g.font=`${weight} ${size}px ${mono?MONO:FONT}`;
+      g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(String(s),x,y);
+      const w=g.measureText(String(s)).width;
+      bounds.push({text:String(s),x:align==='center'?x-w/2:align==='right'?x-w:x,y:y-size*.65,w,h:size*1.3});
+    }
+    function rect(x,y,w,h,fill=C.paper,stroke=C.line,radius=8) {
+      g.beginPath();g.roundRect(x,y,w,h,radius);g.fillStyle=fill;g.fill();
+      if(stroke){g.strokeStyle=stroke;g.lineWidth=1.3;g.stroke();}
+    }
+    function line(points,color=C.rose,width=1.8) {
+      g.beginPath();g.moveTo(points[0][0],points[0][1]);
+      points.slice(1).forEach(p=>g.lineTo(p[0],p[1]));g.strokeStyle=color;g.lineWidth=width;g.stroke();
+    }
+    function arrow(x1,y1,x2,y2,color=C.rose) {
+      line([[x1,y1],[x2,y2]],color);
+      const a=Math.atan2(y2-y1,x2-x1),h=6;
+      line([[x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5)],[x2,y2],[x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5)]],color);
+    }
+    function timeline(x,y,available,mobile=false) {
+      const gap=mobile?18:28, w=(available-gap*2)/3, h=mobile?38:44;
+      ['未完了 0','完了 1','未完了 0'].forEach((s,i)=>{
+        rect(x+i*(w+gap),y,w,h,i===1?C.pink:C.paper,i===1?C.rose:C.line,4);
+        text(s,x+i*(w+gap)+w/2,y+h/2,mobile?15:19,i===1?C.rose:C.ink,'center');
+        if(i<2)arrow(x+i*(w+gap)+w+4,y+h/2,x+(i+1)*(w+gap)-4,y+h/2);
+      });
+    }
+    function current(x,y,w,h=98,mobile=false) {
+      rect(x,y,w,h,C.gray,null,5);
+      text('todos：現在の1行',x+w/2,y+24,mobile?16:18,C.ink,'center');
+      text('id 12 / completed 0',x+w/2,y+(mobile?53:64),mobile?15:18,C.rose,'center',true);
+    }
+    function entity(x,y,w,title,fields,mobile=false) {
+      const head=38,row=35,h=head+fields.length*row;
+      rect(x,y,w,h,C.paper,C.line,4);
+      g.fillStyle=C.ink;g.fillRect(x,y,w,head);
+      text(title,x+w/2,y+head/2,mobile?17:19,C.paper,'center',true);
+      fields.forEach(([tag,label],i)=>{
+        const yy=y+head+i*row;
+        if(i)line([[x,yy],[x+w,yy]],C.line,1);
+        text(tag,x+18,yy+row/2,mobile?12:13,C.rose,'center',true);
+        text(label,x+40,yy+row/2,mobile?15:17,C.ink,'left',true);
+      });
+      return {x,y,w,h,bottom:y+h};
+    }
+    return {g,text,rect,line,arrow,timeline,current,entity,bounds};
+  }
+
+  function currentHistory(canvas,W) {
+    const mobile=W<650,H=mobile?884:758*(W/900),d=painter(canvas,W,H);
+    const {text,rect,line,timeline,current}=d;
+    if(mobile){
+      text('模式図 · 現在値と履歴',18,25,17,C.muted);
+      rect(12,51,W-24,241);
+      text('記録処理がないとき',27,79,19);
+      timeline(28,111,W-56,true);
+      current(28,170,W-56,76,true);
+      text('途中の完了は、現在の行に残らない。',W/2,269,14,C.rose,'center');
+      text('ここで履歴の記録処理を追加する',W/2,319,15,C.rose,'center');
+      rect(12,344,W-24,449);
+      text('記録開始後に、',27,373,19);
+      text('改めて2回操作する',27,400,19);
+      timeline(28,426,W-56,true);
+      current(28,482,W-56,76,true);
+      text('todo_history：新しく残る2行',27,583,16);
+      [['履歴 1：0 → 1','2026-12-01 10:00:01 UTC'],['履歴 2：1 → 0','2026-12-01 10:00:03 UTC']].forEach((r,i)=>{
+        const y=604+i*84;
+        rect(28,y,W-56,70,C.pink,null,4);
+        text(r[0],43,y+22,18,C.rose);
+        text(r[1],43,y+49,13,C.ink,'left',true);
+      });
+      text('上の2回は、後から復元されません。',18,817,W<340?13:15,C.rose);
+      text('ID 12・操作ユーザー3は説明用の値。',18,841,13,C.muted);
+      text('この図は実際のDBに接続しません。',18,860,13,C.muted);
+    } else {
+      const scale=W/900;
+      // These diagrams preserve readable labels on the medium desktop layout.
+      d.g.save(); d.g.scale(scale,scale);
+      // Redraw at canonical coordinates when the available width is between 650 and 900.
+      // painter's text bounds are canonical for this branch and checked below after scaling.
+      text('模式図 · 同じ ToDo の完了状態を切り替える',18,25,18,C.muted);
+      rect(16,51,868,196);
+      text('記録処理がないとき',38,82,22);
+      timeline(39,123,495);
+      current(610,105,236,102);
+      text('途中の完了は、現在の行には残らない。',38,219,18,C.rose);
+      line([[34,274],[245,274]],C.line,1);
+      text('ここで履歴の記録処理を追加する',450,274,18,C.rose,'center');
+      line([[655,274],[866,274]],C.line,1);
+      rect(16,300,868,380);
+      text('記録開始後に、改めて2回操作する',38,331,22);
+      timeline(39,372,495);
+      current(610,354,236,102);
+      text('todo_history：この2回の操作が、新しく2行に残る',38,463,19);
+      const widths=[44,76,134,146,146,278],heads=['id','todo_id','actor_user_id','old_completed','new_completed','changed_at'];
+      const rows=[['1','12','3','0','1','2026-12-01 10:00:01'],['2','12','3','1','0','2026-12-01 10:00:03']];
+      let x=38; const y=490,hh=36,rh=43;
+      heads.forEach((s,i)=>{rect(x,y,widths[i],hh,C.ink,null,0);text(s,x+widths[i]/2,y+hh/2,14,C.paper,'center',true);x+=widths[i];});
+      rows.forEach((r,ri)=>{let xx=38; r.forEach((s,i)=>{rect(xx,y+hh+ri*rh,widths[i],rh,C.paper,C.line,0);text(s,xx+widths[i]/2,y+hh+ri*rh+rh/2,i===5?16:18,i===3||i===4?C.rose:C.ink,'center',true);xx+=widths[i];});});
+      text('履歴は1回の切替につき1行。日時はUTCの例。',38,651,18,C.muted);
+      text('記録を始める前の操作は、後から復元されません。',18,708,18,C.rose);
+      text('ID 12・操作ユーザー3は説明用の値。図は実際のDBに接続しません。',18,735,15,C.muted);
+      d.g.restore();
+      canvas.style.height=`${H}px`;
+      // Retain a tightly fitted bitmap, rather than a blank lower area.
+      canvas.dataset.logicalHeight=String(H);
+    }
+    return d;
+  }
+
+  function er(canvas,W) {
+    const mobile=W<650,H=mobile?948:704*(W/900),d=painter(canvas,W,H);
+    const {text,entity,line,rect}=d;
+    const userFields=[['PK','id'],['','username'],['','…']];
+    const todoFields=[['PK','id'],['FK','user_id'],['','title'],['','completed'],['','…']];
+    const historyFields=[['PK','id'],['FK','todo_id'],['FK','actor_user_id'],['','old_completed'],['','new_completed'],['','changed_at']];
+    text(mobile?'模式図 · 履歴追加後の関係':'模式図 · 履歴追加後のテーブルの関係',18,25,mobile?16:18,C.muted);
+    if(mobile){
+      const x=75,w=W-91,cx=x+w/2;
+      const u=entity(x,55,w,'users',userFields,true);
+      const t=entity(x,290,w,'todos',todoFields,true);
+      const h=entity(x,602,w,'todo_history',historyFields,true);
+      // One owner to many ToDos.
+      line([[cx,u.bottom],[cx,290]]);
+      text('1',cx-13,u.bottom+16,15,C.rose,'right',true);
+      text('0..N',cx-13,274,15,C.rose,'right',true);
+      text('所有者',cx+16,245,15,C.rose);
+      // One ToDo to many status changes.
+      line([[cx,t.bottom],[cx,602]]);
+      text('1',cx-13,t.bottom+16,15,C.rose,'right',true);
+      text('0..N',cx-13,586,15,C.rose,'right',true);
+      text('対象ToDo',cx+16,553,15,C.rose);
+      // One actor to many recorded changes; route outside every table.
+      const actorY=602+38+2.5*35;
+      line([[75,110],[24,110],[24,actorY],[75,actorY]]);
+      text('1',48,94,15,C.rose,'center',true);
+      text('0..N',48,actorY-16,14,C.rose,'center',true);
+      rect(12,365,24,116,C.bg,null,0);
+      ['操','作','し','た','人'].forEach((s,i)=>text(s,24,380+i*22,16,C.rose,'center'));
+      text('PK：主キー　FK：外部キー',18,880,15);
+      text('1人・1件に対し、履歴は0件以上。',18,906,14,C.muted);
+      text('login_sessions と一部の列は省略。',18,930,13,C.muted);
+    } else {
+      const scale=W/900;d.g.save();d.g.scale(scale,scale);
+      const u=entity(34,65,238,'users',userFields);
+      const t=entity(610,65,256,'todos',todoFields);
+      const h=entity(285,369,330,'todo_history',historyFields);
+      line([[272,155],[610,155]]);
+      text('1',290,137,17,C.rose,'center',true);
+      text('0..N',582,137,17,C.rose,'center',true);
+      text('所有者',441,183,18,C.rose,'center');
+      const actorY=369+38+2.5*35;
+      line([[153,u.bottom],[153,actorY],[285,actorY]]);
+      text('1',136,u.bottom+21,17,C.rose,'center',true);
+      rect(93,302,120,34,C.bg,null,0);text('操作した人',153,319,19,C.rose,'center');
+      text('0..N',253,actorY-18,17,C.rose,'center',true);
+      const todoY=369+38+1.5*35;
+      line([[738,t.bottom],[738,todoY],[615,todoY]]);
+      text('1',755,t.bottom+21,17,C.rose,'center',true);
+      rect(680,316,116,34,C.bg,null,0);text('対象ToDo',738,333,19,C.rose,'center');
+      text('0..N',650,todoY-18,17,C.rose,'center',true);
+      text('PK：主キー　FK：外部キー　　1人・1件に対して、履歴は0件以上。',18,653,17);
+      text('login_sessions と、今回の関係に使わない一部の列は省略しています。',18,680,15,C.muted);
+      d.g.restore();canvas.style.height=`${H}px`;canvas.dataset.logicalHeight=String(H);
+    }
+    return d;
+  }
+
+  const drawing = new WeakSet();
+  function draw(canvas){
+    if(drawing.has(canvas))return;
+    const scene=canvas.dataset.historyScene;if(!descriptions[scene])return;
+    drawing.add(canvas);
+    try{
+      canvas.style.display='block';canvas.style.width='100%';canvas.style.maxWidth='900px';
+      const width=Math.max(280,Math.min(900,Math.round(canvas.getBoundingClientRect().width||900)));
+      const fn=scene==='history-er'?er:currentHistory;
+      const p=fn(canvas,width);
+      canvas.setAttribute('role','img');
+      if(!canvas.hasAttribute('aria-label'))canvas.setAttribute('aria-label',descriptions[scene]);
+      canvas.dataset.ready='true';canvas.dataset.logicalWidth=String(width);
+      canvas.dataset.textCount=String(p.bounds.length);
+    }finally{drawing.delete(canvas);}
+  }
+  function drawAll(){document.querySelectorAll('canvas[data-history-scene]').forEach(draw);}
+  let observer;
+  function init(){
+    drawAll();
+    if('ResizeObserver' in window){
+      observer=new ResizeObserver(entries=>entries.forEach(e=>{
+        const old=Number(e.target.dataset.logicalWidth||0),now=Math.round(e.target.getBoundingClientRect().width);
+        if(now!==old)draw(e.target);
+      }));
+      document.querySelectorAll('canvas[data-history-scene]').forEach(c=>observer.observe(c));
+    }
+    if(document.fonts)document.fonts.ready.then(drawAll);
+  }
+  window.HistoryLabVisuals={drawAll,scenes:Object.keys(descriptions)};
+  window.addEventListener('beforeprint',drawAll);
+  window.addEventListener('afterprint',drawAll);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+(() => {
+  'use strict';
+  const idInput = document.getElementById('todo-id');
+  const idState = document.getElementById('id-state');
+  const message = document.getElementById('ui-message');
+  let messageTimer;
+  function announce(text) {
+    clearTimeout(messageTimer);
+    message.textContent = text;
+    messageTimer = setTimeout(() => { message.textContent = ''; }, 4200);
+  }
+  const dynamic = [...document.querySelectorAll('code[data-needs-id]')];
+  for (const code of dynamic) code.dataset.original = code.textContent;
+  function updateId() {
+    const value = idInput.value.trim();
+    const valid = /^\d+$/.test(value) && Number.isSafeInteger(Number(value)) && Number(value) > 0;
+    const identifier = valid ? String(Number(value)) : '__TODO_ID__';
+    for (const code of dynamic) {
+      code.textContent = code.dataset.original.replaceAll('__TODO_ID__', identifier);
+      const button = code.closest('.code-shell').querySelector('[data-copy]');
+      button.disabled = !valid;
+      button.title = valid ? 'このSQLをコピー' : '観察するToDoのIDを先に入力してください';
+    }
+    idInput.setAttribute('aria-invalid', value && !valid ? 'true' : 'false');
+    idState.textContent = valid
+      ? `SQL例を ToDo ID ${identifier} に合わせました。入力したIDが自分の対象行か、SELECTで確認してください。`
+      : value ? 'ToDoのIDを、1以上の整数で入力してください。' : 'IDを入力すると、以降のSQL例に反映されます。';
+  }
+  idInput.addEventListener('input', updateId);
+  updateId();
+  async function copyText(text, source) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        announce('コピーしました');
+        return;
+      }
+    } catch (_) { /* file:// may require the fallback */ }
+    const input = document.createElement('textarea');
+    input.value = text;
+    input.style.cssText = 'position:fixed;left:-9999px;top:0;';
+    document.body.append(input);
+    input.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (_) { /* manual selection below */ }
+    input.remove();
+    if (copied) announce('コピーしました');
+    else {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      announce('コードを選択しました。Command+C または Control+C でコピーしてください。');
+    }
+  }
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', () => {
+      const source = document.getElementById(button.dataset.copy);
+      copyText(source.textContent, source);
+    });
+  }
+  const assets = JSON.parse(document.getElementById('embedded-assets').textContent);
+  for (const button of document.querySelectorAll('[data-download]')) {
+    button.addEventListener('click', () => {
+      const name = button.dataset.download;
+      const blob = new Blob([assets[name]], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      announce('保存するファイルを用意しました。app.pyと同じフォルダへ置いてください。');
+    });
+  }
+  let printState = null;
+  const details = [...document.querySelectorAll('details')];
+  function beforePrint() {
+    if (!printState) printState = details.map(item => item.open);
+    for (const item of details) if (!item.hasAttribute('data-no-print')) item.open = true;
+    window.HistoryLabVisuals?.drawAll();
+  }
+  function afterPrint() {
+    if (printState) {
+      details.forEach((item,index) => { item.open = printState[index]; });
+      printState = null;
+    }
+    window.HistoryLabVisuals?.drawAll();
+  }
+  window.addEventListener('beforeprint', beforePrint);
+  window.addEventListener('afterprint', afterPrint);
+  document.getElementById('print-page').addEventListener('click', () => window.print());
+})();
+</script></body></html>
