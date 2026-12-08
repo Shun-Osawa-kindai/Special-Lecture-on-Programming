@@ -26,9 +26,13 @@
         .syllabus-lines { margin:0; padding-left:1.1rem; color:var(--muted); font-size:.88rem; }
         .syllabus-lines li { margin:.25rem 0; }
         .keywords { margin:0; color:var(--muted); font-size:.88rem; }
-        .slide-list { margin-top:28px; border-top:1px solid var(--border); }
-        .slide-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; padding:16px 0; border-bottom:1px solid var(--border); text-decoration:none; color:inherit; transition:background-color .18s ease, padding-left .18s ease; }
+        .group { margin-top:24px; }
+        .group h2 { margin:0 0 8px; font-size:.9rem; letter-spacing:.08em; color:var(--navy); }
+        .group-note { margin:0 0 8px; color:var(--muted); font-size:.84rem; }
+        .slide-list { border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+        .slide-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; padding:14px 0; border-bottom:1px solid var(--border); text-decoration:none; color:inherit; transition:background-color .18s ease, padding-left .18s ease; }
         .slide-item:hover { background:rgba(255,255,255,.5); padding-left:10px; }
+        .slide-item:last-child { border-bottom:none; }
         .slide-label { margin:0; color:var(--light); font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
         .slide-title { margin:4px 0 3px; font-size:1.02rem; color:var(--navy); }
         .slide-desc { margin:0; font-size:.85rem; color:var(--muted); }
@@ -46,9 +50,51 @@
     <h1 class="serif">第11回 Requirements gathering and specification</h1>
     <p class="subtitle">授業形式：演習を含む講義</p>
     <section class="section">
-        <h2>授業計画の内容</h2>
+        <h2>授業計画の内容（第11回）</h2>
         <p class="keywords">Requirements elicitation； system requirements； constraints； problem framing； basic specification； モデリング</p>
     </section>
+
+    <section class="section">
+        <h2>このページの使い方</h2>
+        <ul class="syllabus-lines">
+            <li>この <code>index.html</code> から、同一フォルダ内の教材ファイルへ直接移動できます。</li>
+            <li>本編は <code>L11_Complete.html</code>（一括）または <code>L11_01</code>〜<code>L11_07</code>（分割）を使います。</li>
+            <li>ToDo系3資料は回答を含むため、授業用本編とは分けて補足スライドに配置しています。</li>
+        </ul>
+    </section>
+
+    <section class="group" aria-label="導入資料">
+        <h2>導入資料</h2>
+        <p class="group-note">授業導入で使う聞き取り記録。</p>
+        <div class="slide-list">
+            <a class="slide-item" href="L11_RAW_Board.html"><div><p class="slide-label">Reference / Raw</p><h3 class="slide-title serif">L11_RAW_Board.html</h3><p class="slide-desc">教室での聞き取り記録（原文ベース）。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+        </div>
+    </section>
+
+    <section class="group" aria-label="第11回 本編スライド">
+        <h2>第11回 本編スライド</h2>
+        <p class="group-note">一括版（Complete）または分割版（01〜04・06〜07）を選んで利用できます。</p>
+        <div class="slide-list">
+            <a class="slide-item" href="L11_Complete.html"><div><p class="slide-label">Week 11 / Complete</p><h3 class="slide-title serif">L11_Complete.html</h3><p class="slide-desc">第11回の一括版（通しで進行したいとき）。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+            <a class="slide-item" href="L11_01_Live_Interview.html"><div><p class="slide-label">Week 11 / 01</p><h3 class="slide-title serif">L11_01_Live_Interview.html</h3><p class="slide-desc">依頼から聞き取り記録へ。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+            <a class="slide-item" href="L11_02_EARS.html"><div><p class="slide-label">Week 11 / 02</p><h3 class="slide-title serif">L11_02_EARS.html</h3><p class="slide-desc">EARSによる要求記述。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+            <a class="slide-item" href="L11_03_Use_Cases.html"><div><p class="slide-label">Week 11 / 03</p><h3 class="slide-title serif">L11_03_Use_Cases.html</h3><p class="slide-desc">ユースケース図と仕様。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+            <a class="slide-item" href="L11_04_Class_Diagrams.html"><div><p class="slide-label">Week 11 / 04</p><h3 class="slide-title serif">L11_04_Class_Diagrams.html</h3><p class="slide-desc">ドメインモデルとクラス図。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+            <a class="slide-item" href="L11_06_SRS_Validation.html"><div><p class="slide-label">Week 11 / 06</p><h3 class="slide-title serif">L11_06_SRS_Validation.html</h3><p class="slide-desc">非機能要件・SRS・検証。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+            <a class="slide-item" href="L11_07_Engineering.html"><div><p class="slide-label">Week 11 / 07</p><h3 class="slide-title serif">L11_07_Engineering.html</h3><p class="slide-desc">ソフトウェア工学と要求捕捉。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+        </div>
+    </section>
+
+    <section class="group" aria-label="補足スライド">
+        <h2>補足スライド（Supplement）</h2>
+        <p class="group-note">ToDo題材の演習資料（回答を含むため、本編とは分離）。</p>
+        <div class="slide-list">
+            <a class="slide-item" href="Todo_EARS.html"><div><p class="slide-label">Supplement / Todo</p><h3 class="slide-title serif">Todo_EARS.html</h3><p class="slide-desc">EARSで書く条件と応答（回答付き）。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+            <a class="slide-item" href="Todo_Use_Cases.html"><div><p class="slide-label">Supplement / Todo</p><h3 class="slide-title serif">Todo_Use_Cases.html</h3><p class="slide-desc">ユースケースで追う利用者の目的（回答付き）。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+            <a class="slide-item" href="Todo_Class_Diagram.html"><div><p class="slide-label">Supplement / Todo</p><h3 class="slide-title serif">Todo_Class_Diagram.html</h3><p class="slide-desc">クラス図で読むタスクの持ち主（回答付き）。</p></div><span class="action">Open<i class="fa-solid fa-arrow-right"></i></span></a>
+        </div>
+    </section>
+
     <div class="bottom"><span>Kindai University</span><a href="../../index.html">Back to Week List</a></div>
 </main></div>
 </body>
